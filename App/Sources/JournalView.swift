@@ -9,7 +9,7 @@ struct JournalView: View {
 
     var body: some View {
         Form {
-            Section("% Focus") {
+            Section("Focus Quality:\(percent) %") {
                 Slider(value: $percent, in: 1...100, step: 5)
             }
 
