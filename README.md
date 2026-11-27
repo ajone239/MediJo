@@ -56,7 +56,6 @@
 - [ ] `Form` + `Section`, backed by `@AppStorage`
 - [ ] Bell sound picker with preview playback
 - [ ] Haptics toggle
-- [ ] Daily reminder: `DatePicker` + `UNUserNotificationCenter`
 - [ ] Warm-up / interval bells
 
 ## Past sits
@@ -65,6 +64,8 @@
 - [ ] `LazyVGrid` calendar heatmap (optional)
 - [ ] Entry list → `NavigationStack` drill-in to single sit
 - [ ] Export via `ShareLink` + `Transferable` (or `.fileExporter`)
+- [x] clear
+- [ ] confirm
 
 ## Pure logic (Foundation only, no SwiftUI)
 - [ ] `streak(sits:asOf:calendar:) -> Int`
