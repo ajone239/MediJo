@@ -22,11 +22,5 @@
 	<string>Reads mindfullness minutes.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Writes mindfulness minutes.</string>
-	<key>NSUserNotificationsUsageDescription</key>
-	<string>Notifies you at sit's end.</string>
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>audio</string>
-	</array>
 </dict>
 </plist>
