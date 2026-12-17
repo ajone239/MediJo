@@ -17,6 +17,8 @@ struct ContentView: View {
     private var inProgress: [Sit]
     private var activeSit: Sit? { inProgress.first }
 
+    private let buzz = UIImpactFeedbackGenerator(style: .heavy)
+
     @State
     private var showingMenu = false
 
@@ -24,13 +26,19 @@ struct ContentView: View {
         VStack {
             VStack {
                 switch activeSit {
-                case let s? where s.state == SitState.active:
-                    RunningView(endsAt: s.endDate) {
-                        s.state = .journaling
+                case let s? where s.state == .active:
+                    RunningView(endsAt: s.endDate) { result in
+                        switch result {
+                        case .success:
+                            buzz.impactOccurred()
+                            s.state = .journaling
+                        case .abort:
+                            s.state = .cancelling
+                        }
                     }
-                case let s? where s.state == SitState.journaling:
+                case let s? where (s.state == .journaling || s.state == .cancelling):
                     JournalView { percentFocused, notes in
-                        s.state = .completed
+                        s.state = s.state == .journaling ? .completed : .canceled
                         s.percentFocused = percentFocused
                         s.notes = notes
                     }
@@ -40,18 +48,18 @@ struct ContentView: View {
                             let sit = Sit(time: duration)
                             sit.state = .active
                             context.insert(sit)
+                            buzz.prepare()
                         }
                         .sheet(isPresented: $showingMenu) {
-                            MenuIsland()
+                            MenuIslandView()
                                 .presentationDetents([.large])
                                 .presentationDragIndicator(.visible)
                                 .presentationContentInteraction(.scrolls)
-
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .overlay(alignment: .topTrailing) {
-                        Button { /* toggle menu */
+                        Button {
                             showingMenu = true
                         } label: {
                             Image(systemName: "line.3.horizontal")
@@ -66,7 +74,9 @@ struct ContentView: View {
     }
 
     private static var current: FetchDescriptor<Sit> {
-        let open: [String] = [SitState.active.rawValue, SitState.journaling.rawValue]
+        let open: [String] = [
+            SitState.active.rawValue, SitState.cancelling.rawValue, SitState.journaling.rawValue,
+        ]
 
         let predicate: Predicate<Sit> = #Predicate<Sit> { sit in
             open.contains(sit.rawState)
@@ -81,7 +91,7 @@ struct ContentView: View {
     }
 }
 
-struct MenuIsland: View {
+struct MenuIslandView: View {
 
     enum MenuState: String, Codable, CaseIterable, Identifiable {
         var id: Self { self }
@@ -100,7 +110,7 @@ struct MenuIsland: View {
             .pickerStyle(.segmented)
             switch state {
             case .pastSits:
-                PastSits()
+                PastSitsView()
             case .settings:
                 Text("settings")
             }
@@ -110,7 +120,7 @@ struct MenuIsland: View {
     }
 }
 
-struct PastSits: View {
+struct PastSitsView: View {
     @Environment(\.modelContext) private var context
 
     @Query()
@@ -124,6 +134,8 @@ struct PastSits: View {
                         Text(sit.startDate.formatted())
                         Text("::")
                         Text(sit.sitTime.rawValue)
+                        Text("::")
+                        Text(sit.state.rawValue)
                     }
                 }
             }

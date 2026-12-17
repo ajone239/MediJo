@@ -22,10 +22,17 @@
 - [x] Root view switches on phase, `withAnimation` + `.transition(.opacity)`
 - [x] Persist last-used duration via `@AppStorage`
 
+## Display
+- [ ] Switch to glass (iOS 26)
+
 ## Start screen
 - [x] Wheel `Picker` for duration
-- [x] Start button → `.running`
-- [ ] Menu button (top corner)
+- [x] Start button -> `.running`
+- [x] Menu button (top corner)
+- [ ] quick configs for
+    + [ ] helper haptics
+    + [ ] ring at the end or no
+- [ ] instructions screen popup
 
 ## Timer screen
 - [x] Store end `Date` on start — never decrement a counter
@@ -33,48 +40,56 @@
 - [ ] Arc: `Circle().trim(from:to:)` + rounded `StrokeStyle` + `.rotationEffect`
 - [ ] Darken: `.statusBarHidden()`, `.persistentSystemOverlays(.hidden)`
 - [ ] `isIdleTimerDisabled = true` on appear, false on disappear
+- [ ] Haptics on ending
 - [ ] Ending bell via `AVAudioSession` (`.playback` category)
 - [ ] Handle scenePhase background/resume
-- [ ] Schedule completion notification for locked-phone case
-- [ ] Cancel / early-exit path → where does it go?
-- [x] On complete → `.journaling`
+- [x] Cancel / early-exit path -> .canceling
+- [x] On complete -> `.journaling`
 
 ## Journal screen
 - [x] `Form` with metadata fields
 - [x] `TextField(axis: .vertical)` for notes
 - [x] `@FocusState` autofocus, `.scrollDismissesKeyboard(.interactively)`
-- [x] Save → write `Sit` → back to `.start`
+- [x] Save -> write `Sit` -> back to `.start`
+- [ ] support tagging?
+- [ ] happy tracker
 - [ ] style
 
 ## Menu island
-- [ ] `ZStack` overlay + `@Namespace` / `matchedGeometryEffect` from menu button
+- [x] `ZStack` overlay + `@Namespace` / `matchedGeometryEffect` from menu button
 - [x] Segmented `Picker`: Settings | Past sits
 - [x] Tap-outside + swipe to dismiss
 - [ ] Decide: island vs `.sheet` + `.presentationDetents` fallback
 
-## Settings
+## Settings and info
 - [ ] `Form` + `Section`, backed by `@AppStorage`
 - [ ] Bell sound picker with preview playback
 - [ ] Haptics toggle
 - [ ] Warm-up / interval bells
+- [ ] copyright
+- [ ] privacy?
+- [ ] information
 
 ## Past sits
 - [ ] Streak stats — calm, no badges or pressure language
 - [ ] Swift Charts: `BarMark` weekly minutes
 - [ ] `LazyVGrid` calendar heatmap (optional)
-- [ ] Entry list → `NavigationStack` drill-in to single sit
+- [ ] Entry list -> `NavigationStack` drill-in to single sit
 - [ ] Export via `ShareLink` + `Transferable` (or `.fileExporter`)
 - [x] clear
-- [ ] confirm
+- [ ] confirm for clear!!
 
 ## Pure logic (Foundation only, no SwiftUI)
 - [ ] `streak(sits:asOf:calendar:) -> Int`
 - [ ] `remaining(endsAt:now:) -> TimeInterval`
 - [ ] `SitPolicy`: does an abandoned sit count?
-- [ ] `JournalExporter`: sits → CSV/JSON
+- [ ] `JournalExporter`: sits -> CSV/JSON
 - [ ] Tests: DST, timezone change, 11:58pm boundary, missed day
 
 ## Open questions
 - [ ] Is locking mid-sit supported? Decide before building the timer
+
+    No, k
+
 - [ ] Does an abandoned sit break the streak, pause it, or count?
 - [ ] Journal fields — which metadata actually gets collected?

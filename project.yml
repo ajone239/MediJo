@@ -15,7 +15,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.MediJoApp
-        DEVELOPMENT_TEAM: $(DEV_TEAM)
+        DEVELOPMENT_TEAM: H4NS4CF8L7
+
         CODE_SIGN_STYLE: Automatic
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES

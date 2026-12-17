@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 enum SitState: String, Codable, CaseIterable {
-    case new, active, journaling, completed, canceled
+    case new, active, journaling, cancelling, canceled, completed
 }
 
 enum SitTime: String, Codable, CaseIterable, Identifiable {

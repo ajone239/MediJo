@@ -1,10 +1,10 @@
 import SwiftUI
 
+enum RunResult { case success, abort }
+
 struct RunningView: View {
     let endsAt: Date
-    let onDone: () -> Void
-
-    private let haptics = UINotificationFeedbackGenerator()
+    let onDone: (RunResult) -> Void
 
     var body: some View {
         VStack {
@@ -15,26 +15,11 @@ struct RunningView: View {
             .task {
                 try? await Task.sleep(for: .seconds(max(0, self.endsAt.timeIntervalSinceNow)))
                 if !Task.isCancelled {
-                    haptics.prepare()
-                    haptics.notificationOccurred(.success)
-                    self.onDone()
+                    self.onDone(.success)
                 }
             }
             Button("Cancel") {
-                onDone()
-            }
-
-            Button("warn") {
-                haptics.prepare()
-                haptics.notificationOccurred(.warning)
-            }
-            Button("error") {
-                haptics.prepare()
-                haptics.notificationOccurred(.error)
-            }
-            Button("Success") {
-                haptics.prepare()
-                haptics.notificationOccurred(.success)
+                onDone(.abort)
             }
         }
     }
