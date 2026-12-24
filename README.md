@@ -23,7 +23,7 @@
 - [x] Persist last-used duration via `@AppStorage`
 
 ## Display
-- [ ] Switch to glass (iOS 26)
+- [x] Switch to glass (iOS 26)
 
 ## Start screen
 - [x] Wheel `Picker` for duration
@@ -39,8 +39,8 @@
 - [x] `TimelineView(.animation)` drives the arc
 - [ ] Arc: `Circle().trim(from:to:)` + rounded `StrokeStyle` + `.rotationEffect`
 - [ ] Darken: `.statusBarHidden()`, `.persistentSystemOverlays(.hidden)`
-- [ ] `isIdleTimerDisabled = true` on appear, false on disappear
-- [ ] Haptics on ending
+- [x] `isIdleTimerDisabled = true` on appear, false on disappear
+- [x] Haptics on ending
 - [ ] Ending bell via `AVAudioSession` (`.playback` category)
 - [ ] Handle scenePhase background/resume
 - [x] Cancel / early-exit path -> .canceling
@@ -77,7 +77,7 @@
 - [ ] Entry list -> `NavigationStack` drill-in to single sit
 - [ ] Export via `ShareLink` + `Transferable` (or `.fileExporter`)
 - [x] clear
-- [ ] confirm for clear!!
+- [x] confirm for clear!!
 
 ## Pure logic (Foundation only, no SwiftUI)
 - [ ] `streak(sits:asOf:calendar:) -> Int`

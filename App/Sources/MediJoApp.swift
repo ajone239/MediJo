@@ -1,3 +1,4 @@
+import CoreHaptics
 import SwiftData
 import SwiftUI
 
@@ -17,8 +18,8 @@ struct ContentView: View {
     private var inProgress: [Sit]
     private var activeSit: Sit? { inProgress.first }
 
-    private let buzz = UIImpactFeedbackGenerator(style: .heavy)
-
+    @State
+    private var haptics = HapticPlayer()
     @State
     private var showingMenu = false
 
@@ -30,7 +31,7 @@ struct ContentView: View {
                     RunningView(endsAt: s.endDate) { result in
                         switch result {
                         case .success:
-                            buzz.impactOccurred()
+                            haptics.playEnd()
                             s.state = .journaling
                         case .abort:
                             s.state = .cancelling
@@ -48,7 +49,6 @@ struct ContentView: View {
                             let sit = Sit(time: duration)
                             sit.state = .active
                             context.insert(sit)
-                            buzz.prepare()
                         }
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
@@ -87,4 +87,45 @@ struct ContentView: View {
         d.fetchLimit = 1
         return d
     }
+}
+
+@MainActor
+final class HapticPlayer {
+    private var engine: CHHapticEngine?
+
+    init() {
+        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
+        self.engine = try? CHHapticEngine()
+        self.engine?.isAutoShutdownEnabled = true
+        self.engine?.playsHapticsOnly = true
+    }
+
+    func play(_ pattern: CHHapticPattern) {
+        guard let engine else { return }
+        do {
+            try engine.start()
+            let player = try engine.makePlayer(with: pattern)
+            try player.start(atTime: CHHapticTimeImmediate)
+        } catch {
+            print("Failed to play pattern: \(error)")
+        }
+    }
+
+    func playEnd() {
+        let events = [0.0, 0.6, 1.2].map { start in
+            CHHapticEvent(
+                eventType: .hapticContinuous,
+                parameters: [
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: 1.0),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.8),
+                ],
+                relativeTime: start,
+                duration: 0.3
+            )
+        }
+        let pattern = try! CHHapticPattern(events: events, parameters: [])
+
+        self.play(pattern)
+    }
+
 }
