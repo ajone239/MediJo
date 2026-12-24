@@ -111,6 +111,7 @@ final class HapticPlayer {
         }
     }
 
+    // TODO(ajone239) separate these
     func playEnd() {
         let events = [0.0, 0.6, 1.2].map { start in
             CHHapticEvent(
