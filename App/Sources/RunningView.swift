@@ -13,7 +13,10 @@ struct RunningView: View {
                 Text(Duration.seconds(remaining), format: .time(pattern: .minuteSecond))
             }
             .task {
-                try? await Task.sleep(for: .seconds(max(0, self.endsAt.timeIntervalSinceNow)))
+                try? await Task.sleep(
+                    for: .seconds(max(0, self.endsAt.timeIntervalSinceNow)),
+                    tolerance: .zero
+                )
                 if !Task.isCancelled {
                     self.onDone(.success)
                 }
@@ -23,6 +26,8 @@ struct RunningView: View {
             }
             .buttonStyle(.glass)
         }
+        .statusBarHidden()
+        .persistentSystemOverlays(.hidden)
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     }
