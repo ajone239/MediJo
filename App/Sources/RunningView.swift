@@ -23,5 +23,7 @@ struct RunningView: View {
             }
             .buttonStyle(.glass)
         }
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     }
 }
