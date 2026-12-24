@@ -9,21 +9,24 @@ struct JournalView: View {
 
     var body: some View {
         Form {
-            Section("Focus Quality:\(percent) %") {
-                Slider(value: $percent, in: 1...100, step: 5)
+            Section("Focus Quality:\(Int(percent)) %") {
+                Slider(value: $percent, in: 0...100, step: 1)
             }
 
             Section("Notes") {
                 TextField("Reflect on the sit", text: $notes, axis: .vertical)
-                    .scrollDismissesKeyboard(.interactively)
+                    .lineLimit(8...)
                     .focused($isFocused)
+
+                Button("Save") {
+                    onComplete(Int32(percent), notes)
+                }
+                .buttonStyle(.glassProminent)
+                .disabled(notes.isEmpty)
             }
 
-            Button("Save") {
-                onComplete(Int32(percent), notes)
-            }
-            .disabled(notes.isEmpty)
         }
+        .scrollDismissesKeyboard(.interactively)
         .onAppear {
             isFocused = true
         }

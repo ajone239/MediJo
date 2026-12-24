@@ -9,8 +9,8 @@ derived := ".build/xcode"
 sim_app    := derived / "Build/Products/Debug-iphonesimulator" / (scheme + ".app")
 device_app := derived / "Build/Products/Debug-iphoneos" / (scheme + ".app")
 
-sim := env_var_or_default("SIM", "iPhone 16")
-os := env_var_or_default("OS", "18.3.1")
+sim := env_var_or_default("SIM", "iPhone 17 Pro")
+os := env_var_or_default("OS", "26.3.1")
 
 # Two different identifiers for the same physical phone:
 #   BUILD_ID  -> xcodebuild -destination 'platform=iOS,id=...'   (hardware UDID)
@@ -66,7 +66,6 @@ build-sim: gen
 
 flash-sim:
     xcrun simctl boot "{{sim}}" 2>/dev/null || true
-    open -a Simulator
     xcrun simctl install booted {{sim_app}}
 
 launch-sim:

@@ -16,7 +16,7 @@ struct PickingView: View {
             Button("Start") {
                 onStart()
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.glassProminent)
         }
     }
 }

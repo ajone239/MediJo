@@ -43,28 +43,26 @@ struct ContentView: View {
                         s.notes = notes
                     }
                 default:
-                    ZStack {
+                    NavigationStack {
                         PickingView(duration: $duration) {
                             let sit = Sit(time: duration)
                             sit.state = .active
                             context.insert(sit)
                             buzz.prepare()
                         }
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button("Menu", systemImage: "line.3.horizontal") {
+                                    showingMenu = true
+                                }
+                            }
+                        }
                         .sheet(isPresented: $showingMenu) {
                             MenuIslandView()
-                                .presentationDetents([.large])
+                                .presentationDetents([.medium, .large])
                                 .presentationDragIndicator(.visible)
                                 .presentationContentInteraction(.scrolls)
                         }
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .overlay(alignment: .topTrailing) {
-                        Button {
-                            showingMenu = true
-                        } label: {
-                            Image(systemName: "line.3.horizontal")
-                        }
-                        .padding()
                     }
                 }
             }
@@ -101,48 +99,63 @@ struct MenuIslandView: View {
     @State private var state: MenuState = .pastSits
 
     var body: some View {
-        VStack {
-            Picker("Menu Option", selection: $state) {
-                ForEach(MenuState.allCases) { s in
-                    Text(s.rawValue.capitalized).tag(MenuState?.some(s))
+        NavigationStack {
+            Group {
+                switch state {
+                case .pastSits:
+                    PastSitsView()
+                case .settings:
+                    Text("settings")
                 }
             }
-            .pickerStyle(.segmented)
-            switch state {
-            case .pastSits:
-                PastSitsView()
-            case .settings:
-                Text("settings")
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Picker("Menu Option", selection: $state) {
+                        ForEach(MenuState.allCases) { s in
+                            Text(s.rawValue.capitalized).tag(MenuState?.some(s))
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
             }
         }
-        .padding()
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }
 
 struct PastSitsView: View {
     @Environment(\.modelContext) private var context
-
     @Query()
     private var sits: [Sit]
+
+    @State private var confirmingClear = false
 
     var body: some View {
         VStack {
             List {
                 ForEach(sits) { sit in
-                    HStack {
-                        Text(sit.startDate.formatted())
-                        Text("::")
-                        Text(sit.sitTime.rawValue)
-                        Text("::")
+                    LabeledContent {
                         Text(sit.state.rawValue)
+                    } label: {
+                        Text(sit.startDate.formatted())
+                        Text(sit.sitTime.rawValue)
                     }
                 }
             }
-            Button("Clear") {
-                for sit in sits {
-                    context.delete(sit)
-                }
+        }
+        .toolbar {
+            ToolbarItem(placement: .bottomBar) {
+                Button("Clear", role: .destructive) { confirmingClear = true }
+                    .confirmationDialog(
+                        "Delete all sits?",
+                        isPresented: $confirmingClear,
+                        titleVisibility: .visible
+                    ) {
+                        Button("Delete All", role: .destructive) {
+                            for sit in sits { context.delete(sit) }
+                        }
+                    } message: {
+                        Text("This can't be undone.")
+                    }
             }
         }
     }

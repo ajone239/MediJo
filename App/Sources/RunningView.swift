@@ -21,6 +21,7 @@ struct RunningView: View {
             Button("Cancel") {
                 onDone(.abort)
             }
+            .buttonStyle(.glass)
         }
     }
 }
