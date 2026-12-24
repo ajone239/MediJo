@@ -103,11 +103,9 @@ final class HapticPlayer {
     func play(_ pattern: CHHapticPattern) {
         guard let engine else { return }
         do {
-            print("haptic start", Date.now)
             try engine.start()
             let player = try engine.makePlayer(with: pattern)
             try player.start(atTime: CHHapticTimeImmediate)
-            print("haptic playing", Date.now)
         } catch {
             print("Failed to play pattern: \(error)")
         }
